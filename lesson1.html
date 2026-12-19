@@ -1,2 +1,158 @@
-<h1>الدرس الأول: أساسيات Git</h1>
-<p>أوامر Git الأساسية: init, add, commit, status</p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدرس الأول: أساسيات Git | cloud-lessons</title>
+  <link rel="stylesheet" href="lessons.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">☁️</span>
+        <span>دروس السحابة</span>
+        <span class="brand-tag">cloud-lessons</span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="lesson1.html" class="active">الدرس الأول: Git</a></li>
+          <li><a href="lesson2.html">الدرس الثاني: GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <span class="progress-chip" title="تقدمك في المنهج">
+          <span>🎓</span>
+          <span class="progress-chip-val">0/2 دروس</span>
+        </span>
+        <button id="themeToggle" class="theme-toggle" title="تغيير المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="lesson-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span>/</span>
+          <span>الدرس الأول</span>
+        </div>
+        <h1>الدرس الأول: أساسيات Git</h1>
+        <p class="lesson-lead">أوامر Git الأساسية: init, add, commit, status — دليلك العملي لبناء وإدارة أول مستودع برمجي بخطوات واضحة.</p>
+      </div>
+    </section>
+
+    <div class="container lesson-content-wrap">
+      <article class="lesson-paper">
+        <h2>الأوامر الأربعة الأساسية في Git</h2>
+        <p>تشكّل أوامر <code>init</code> و <code>status</code> و <code>add</code> و <code>commit</code> حجر الأساس في التعامل اليومي مع أي مشروع برمجي، وتتيح لك تتبع كل تعديل بثقة كاملة.</p>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <span class="cmd-pill">git init</span>
+            <h3>تهيئة المستودع</h3>
+            <p>يحوّل مجلد المشروع العادي إلى مستودع Git محلي وينشئ مجلد <code>.git</code> المخفي لحفظ التاريخ.</p>
+          </div>
+          <div class="cmd-card">
+            <span class="cmd-pill">git status</span>
+            <h3>فحص الحالة</h3>
+            <p>يعرض الملفات غير المتتبعة (بالأحمر)، والملفات الجاهزة للحفظ (بالأخضر)، والفرع الحالي.</p>
+          </div>
+          <div class="cmd-card">
+            <span class="cmd-pill">git add</span>
+            <h3>تجهيز الملفات</h3>
+            <p>ينقل الملفات المحددة (أو الكل عبر <code>git add .</code>) إلى منطقة التجهيز Staging Area.</p>
+          </div>
+          <div class="cmd-card">
+            <span class="cmd-pill">git commit</span>
+            <h3>حفظ الإصدار</h3>
+            <p>يسجّل لقطة دائمة للتغييرات المجهّزة مع رسالة وصفية واضحة باستخدام الخيار <code>-m</code>.</p>
+          </div>
+        </div>
+
+        <h2>تطبيق عملي متكامل</h2>
+        <p>جرّب تسلسل الأوامر التالي لإنشاء مستودع محلي وتجهيز ملفاته وحفظ أول إصدارين:</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Git Bash – Lesson 1 Workflow</span>
+            <button class="copy-btn" type="button">نسخ الأوامر</button>
+          </div>
+          <pre><span class="code-comment"># 1. تهيئة المستودع وعرض الحالة الأولية</span>
+<span class="code-cmd">git init</span>
+<span class="code-cmd">git status</span>
+
+<span class="code-comment"># 2. تجهيز ملف واحد ثم تجهيز بقية الملفات</span>
+<span class="code-cmd">git add index.html</span>
+<span class="code-cmd">git add .</span>
+
+<span class="code-comment"># 3. حفظ التغييرات ومراجعة السجل المختصر</span>
+<span class="code-cmd">git commit -m "lesson1"</span>
+<span class="code-cmd">git log --oneline</span></pre>
+        </div>
+
+        <!-- Interactive Quiz -->
+        <section class="quiz-box" aria-label="اختبار سريع للدرس الأول">
+          <h3>📝 اختبار سريع (اختبر فهمك)</h3>
+
+          <div class="quiz-item">
+            <p class="quiz-question">1. ما الأمر المستخدم لنقل جميع الملفات المعدّلة والجديدة إلى منطقة التجهيز (Staging Area)؟</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false">git init</button>
+              <button class="quiz-opt" type="button" data-correct="true">git add .</button>
+              <button class="quiz-opt" type="button" data-correct="false">git status</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="quiz-question">2. أي أمر نستخدمه لمعرفة الملفات غير المتتبعة أو المحذوفة قبل تنفيذ الحفظ؟</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="true">git status</button>
+              <button class="quiz-opt" type="button" data-correct="false">git commit</button>
+              <button class="quiz-opt" type="button" data-correct="false">git merge</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <div class="complete-bar">
+          <div>
+            <strong>أنهيت قراءة الدرس الأول؟</strong>
+            <p style="margin:0;font-size:0.88rem;">اضغط على الزر لتحديث نسبة تقدمك في لوحة المتابعة.</p>
+          </div>
+          <button id="completeLessonBtn" class="btn btn-primary" type="button" data-lesson-id="lesson1">
+            تحديد الدرس كمكتمل ✓
+          </button>
+        </div>
+      </article>
+
+      <div class="lesson-nav">
+        <a href="index.html" class="lesson-nav-card">
+          <span>&rarr; العودة إلى</span>
+          <strong>الصفحة الرئيسية للمنصة</strong>
+        </a>
+        <a href="lesson2.html" class="lesson-nav-card">
+          <span>الدرس التالي &larr;</span>
+          <strong>الدرس الثاني: التعاون في GitHub</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>جميع الحقوق محفوظة 2026 &mdash; منصة cloud-lessons التعليمية</p>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lesson1.html">الدرس الأول</a>
+        <a href="lesson2.html">الدرس الثاني</a>
+        <a href="https://github.com/termuxabdu-bit/cloud-lessons" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+</body>
+</html>

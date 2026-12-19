@@ -1,2 +1,166 @@
-<h1>الدرس الثاني: التعاون في GitHub</h1>
-<p>التعاون في GitHub يتم عبر Collaborators و Pull Requests</p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدرس الثاني: التعاون في GitHub | cloud-lessons</title>
+  <link rel="stylesheet" href="lessons.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">☁️</span>
+        <span>دروس السحابة</span>
+        <span class="brand-tag">cloud-lessons</span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="lesson1.html">الدرس الأول: Git</a></li>
+          <li><a href="lesson2.html" class="active">الدرس الثاني: GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <span class="progress-chip" title="تقدمك في المنهج">
+          <span>🎓</span>
+          <span class="progress-chip-val">0/2 دروس</span>
+        </span>
+        <button id="themeToggle" class="theme-toggle" title="تغيير المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="lesson-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span>/</span>
+          <span>الدرس الثاني</span>
+        </div>
+        <h1>الدرس الثاني: التعاون في GitHub</h1>
+        <p class="lesson-lead">التعاون في GitHub يتم عبر Collaborators و Pull Requests لضمان عمل جماعي منظم ومراجعة دقيقة لكل تعديل.</p>
+      </div>
+    </section>
+
+    <div class="container lesson-content-wrap">
+      <article class="lesson-paper">
+        <h2>ركائز العمل الجماعي في GitHub</h2>
+        <p>يوفر <strong>GitHub</strong> بيئة سحابية متكاملة تسمح لعدة مطورين بالعمل على نفس المستودع في وقت واحد دون أن يمسح أحدهم عمل الآخر، وذلك عبر آليتين أساسيتين:</p>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <span class="cmd-pill">Collaborators</span>
+            <h3>المتعاونون في المستودع</h3>
+            <p>يدعو مالك المستودع أعضاء الفريق من إعدادات المشروع (<code>Settings → Collaborators</code>) لمنحهم صلاحية السحب والرفع المباشر.</p>
+          </div>
+          <div class="cmd-card">
+            <span class="cmd-pill">Pull Requests</span>
+            <h3>طلبات السحب والمراجعة</h3>
+            <p>آلية رسمية لمراجعة الكود ومناقشة التعديلات بين أعضاء الفريق قبل دمج أي فرع جديد في الفرع الرئيسي <code>main</code>.</p>
+          </div>
+        </div>
+
+        <h2>الفرق بين الجلب (git fetch) والسحب (git pull)</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>الأمر</th>
+              <th>الوظيفة</th>
+              <th>التأثير على الملفات المحلية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>git fetch origin</code></td>
+              <td>يجلب معلومات التحديثات الجديدة من GitHub فقط.</td>
+              <td>لا يغيّر ملفاتك الحالية؛ يتيح لك فحص الفروقات بأمان أولاً.</td>
+            </tr>
+            <tr>
+              <td><code>git pull origin main</code></td>
+              <td>يجلب التحديثات ويدمجها مباشرة (<code>fetch + merge</code>).</td>
+              <td>يحدّث ملفات الفرع الحالي تلقائياً بآخر تعديلات الفريق.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>أوامر الربط والمزامنة اليومية</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Git Bash – Collaboration Workflow</span>
+            <button class="copy-btn" type="button">نسخ الأوامر</button>
+          </div>
+          <pre><span class="code-comment"># ربط المستودع المحلي بـ GitHub والرفع الأول</span>
+<span class="code-cmd">git remote add origin https://github.com/termuxabdu-bit/cloud-lessons.git</span>
+<span class="code-cmd">git push -u origin main</span>
+
+<span class="code-comment"># فحص تحديثات الفريق قبل الدمج ثم سحبها</span>
+<span class="code-cmd">git fetch origin</span>
+<span class="code-cmd">git status</span>
+<span class="code-cmd">git pull origin main</span></pre>
+        </div>
+
+        <!-- Interactive Quiz -->
+        <section class="quiz-box" aria-label="اختبار سريع للدرس الثاني">
+          <h3>📝 اختبار سريع (اختبر فهمك)</h3>
+
+          <div class="quiz-item">
+            <p class="quiz-question">1. أي أمر يجلب معلومات التحديثات من GitHub دون دمجها أو تعديل ملفاتك المحلية؟</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="true">git fetch</button>
+              <button class="quiz-opt" type="button" data-correct="false">git pull</button>
+              <button class="quiz-opt" type="button" data-correct="false">git push</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="quiz-question">2. ما الغرض من استخدام Pull Requests في المشاريع الجماعية؟</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false">حذف المستودع نهائياً</button>
+              <button class="quiz-opt" type="button" data-correct="true">مراجعة ومناقشة التعديلات قبل دمجها في main</button>
+              <button class="quiz-opt" type="button" data-correct="false">مسح شاشة الطرفية</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </section>
+
+        <div class="complete-bar">
+          <div>
+            <strong>أنهيت قراءة الدرس الثاني؟</strong>
+            <p style="margin:0;font-size:0.88rem;">اضغط على الزر لتسجيل إكمالك للمنهج بالكامل.</p>
+          </div>
+          <button id="completeLessonBtn" class="btn btn-primary" type="button" data-lesson-id="lesson2">
+            تحديد الدرس كمكتمل ✓
+          </button>
+        </div>
+      </article>
+
+      <div class="lesson-nav">
+        <a href="lesson1.html" class="lesson-nav-card">
+          <span>&rarr; الدرس السابق</span>
+          <strong>الدرس الأول: أساسيات Git</strong>
+        </a>
+        <a href="index.html" class="lesson-nav-card">
+          <span>العودة إلى &larr;</span>
+          <strong>الصفحة الرئيسية للمنصة</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>جميع الحقوق محفوظة 2026 &mdash; منصة cloud-lessons التعليمية</p>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lesson1.html">الدرس الأول</a>
+        <a href="lesson2.html">الدرس الثاني</a>
+        <a href="https://github.com/termuxabdu-bit/cloud-lessons" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="lessons.js"></script>
+</body>
+</html>

@@ -1,5 +1,188 @@
-<h1>موقع تعليمي عن الحوسبة السحابية</h1>
-<p>مقدمة في الحوسبة السحابية وإدارة الإصدارات</p>
-<p>الفروع تسمح بتطوير الميزات بشكل مستقل ثم دمجها في main</p>
-<footer>جميع الحقوق محفوظة 2026</footer>
-<!-- updated from github -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع تعليمي عن الحوسبة السحابية | cloud-lessons</title>
+  <link rel="stylesheet" href="lessons.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">☁️</span>
+        <span>دروس السحابة</span>
+        <span class="brand-tag">cloud-lessons</span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">الرئيسية</a></li>
+          <li><a href="lesson1.html">الدرس الأول: Git</a></li>
+          <li><a href="lesson2.html">الدرس الثاني: GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <span class="progress-chip" title="تقدمك في المنهج">
+          <span>🎓</span>
+          <span class="progress-chip-val">0/2 دروس</span>
+        </span>
+        <button id="themeToggle" class="theme-toggle" title="تغيير المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">🎓 مسار تعليمي تفاعلي &bull; Cloud Computing</span>
+          <h1>موقع تعليمي عن الحوسبة السحابية</h1>
+          <p>مقدمة في الحوسبة السحابية وإدارة الإصدارات؛ تعلّم عملياً كيف تدير مشاريعك البرمجية باستخدام Git وتتعاون مع فريقك باحترافية عبر GitHub.</p>
+          <div class="hero-actions">
+            <a href="lesson1.html" class="btn btn-light">ابدأ الدرس الأول &larr;</a>
+            <a href="#branches-guide" class="btn btn-outline-light">دليل الفروع والدمج</a>
+          </div>
+        </div>
+
+        <aside class="progress-card">
+          <h3>📊 لوحة متابعة التقدم</h3>
+          <p>تابع إنجازك في دروس المقرر واختبر فهمك في نهاية كل درس.</p>
+          <div class="progress-bar-track">
+            <div id="courseProgressFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="courseProgressCount">أنجزت 0 من 2 دروس</span>
+            <span id="courseProgressPct">0%</span>
+          </div>
+          <ul class="checklist-mini">
+            <li><span id="check-lesson1">⬜</span> الدرس الأول: أساسيات Git</li>
+            <li><span id="check-lesson2">⬜</span> الدرس الثاني: التعاون في GitHub</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Lessons Curriculum -->
+    <section id="curriculum" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">المنهج التفاعلي</span>
+          <h2 class="section-title">الدروس التعليمية</h2>
+          <p class="section-desc">دروس مركّزة ومصممة بأسلوب عملي مع أمثلة أوامر جاهزة للنسخ واختبارات سريعة لتثبيت المعلومات.</p>
+        </div>
+
+        <div class="lessons-grid">
+          <!-- Lesson 1 -->
+          <article class="lesson-card">
+            <div class="lesson-top theme-1">
+              <span class="lesson-pill">الدرس 01</span>
+              <span id="status-lesson1" class="lesson-status-tag">غير مكتمل</span>
+            </div>
+            <div class="lesson-body">
+              <h3>الدرس الأول: أساسيات Git</h3>
+              <p>تعرّف على دورة عمل Git اليومية وأوامر Git الأساسية: init, add, commit, status، وكيف تنتقل الملفات بين مناطق العمل الثلاث.</p>
+              <div class="topic-tags">
+                <span class="topic-tag">git init</span>
+                <span class="topic-tag">git status</span>
+                <span class="topic-tag">git add</span>
+                <span class="topic-tag">git commit</span>
+              </div>
+              <a href="lesson1.html" class="btn btn-primary" style="width:100%;">افتح الدرس الأول &larr;</a>
+            </div>
+          </article>
+
+          <!-- Lesson 2 -->
+          <article class="lesson-card">
+            <div class="lesson-top theme-2">
+              <span class="lesson-pill">الدرس 02</span>
+              <span id="status-lesson2" class="lesson-status-tag">غير مكتمل</span>
+            </div>
+            <div class="lesson-body">
+              <h3>الدرس الثاني: التعاون في GitHub</h3>
+              <p>تعلّم كيف يتم التعاون في GitHub عبر Collaborators و Pull Requests، والفرق الجوهري بين الجلب (fetch) والسحب (pull).</p>
+              <div class="topic-tags">
+                <span class="topic-tag">Collaborators</span>
+                <span class="topic-tag">Pull Requests</span>
+                <span class="topic-tag">fetch vs pull</span>
+              </div>
+              <a href="lesson2.html" class="btn btn-primary" style="width:100%;">افتح الدرس الثاني &larr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branching & Merging Section (from branches branch content) -->
+    <section id="branches-guide" class="section section-alt">
+      <div class="container">
+        <div class="branch-box">
+          <span class="section-kicker">مفهوم محوري في إدارة الإصدارات</span>
+          <h2 class="section-title">الفروع والدمج (Branches &amp; Merging)</h2>
+          <p class="section-desc"><strong>الفروع تسمح بتطوير الميزات بشكل مستقل ثم دمجها في main</strong> دون التأثير على النسخة المستقرة من المشروع أثناء العمل.</p>
+
+          <div class="branch-diagram" aria-label="مخطط توضيحي للفروع والدمج">
+            <div class="branch-row">
+              <span class="branch-name branch-main">main</span>
+              <span class="node">● lesson1</span>
+              <span>───▶</span>
+              <span class="node">● lesson2</span>
+              <span>──────────────▶</span>
+              <span class="node" style="border-color:#4ade80;color:#86efac;">● Merge (main)</span>
+            </div>
+            <div class="branch-row">
+              <span class="branch-name branch-feat">git-basics</span>
+              <span style="opacity:0.45;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;╲</span>
+              <span class="node">● Add Git basics lesson</span>
+              <span style="opacity:0.45;">╱</span>
+            </div>
+            <div class="branch-row">
+              <span class="branch-name branch-merge">collab</span>
+              <span style="opacity:0.45;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;╲</span>
+              <span class="node">● Add GitHub collab lesson</span>
+              <span style="opacity:0.45;">╱</span>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h4>إنشاء فرع جديد</h4>
+              <p>استخدم <code>git switch -c feature</code> لإنشاء فرع مستقل والانتقال إليه فوراً.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h4>التعديل والحفظ</h4>
+              <p>نفّذ التعديلات المطلوبة واحفظها برسالة واضحة عبر <code>git commit -m</code>.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h4>الدمج في main</h4>
+              <p>ارجع للفرع الرئيسي <code>git switch main</code> ثم ادمج عبر <code>git merge</code>.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">4</span>
+              <h4>تنظيف الفرع</h4>
+              <p>احذف الفرع بعد نجاح الدمج باستخدام <code>git branch -d feature</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>جميع الحقوق محفوظة 2026 &mdash; منصة cloud-lessons التعليمية</p>
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lesson1.html">الدرس الأول</a>
+        <a href="lesson2.html">الدرس الثاني</a>
+        <a href="https://github.com/termuxabdu-bit/cloud-lessons" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <!-- updated from github -->
+  <script src="lessons.js"></script>
+</body>
+</html>
